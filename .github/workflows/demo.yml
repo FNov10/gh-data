@@ -33,5 +33,5 @@ jobs:
           name: blah
           path: |
             dist/
-            dist/index.html
+            package.json
           retention-days: 2
