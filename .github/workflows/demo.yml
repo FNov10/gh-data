@@ -25,6 +25,8 @@ jobs:
         run: npm ci
       - name: Build website
         run: npm run build
+      - name: list dir
+        run: ls
       - name: Archive artifact
         uses: actions/upload-artifact@v7
         with:
@@ -33,4 +35,3 @@ jobs:
             dist/
             dist/index.html
           retention-days: 2
-          
