@@ -31,3 +31,12 @@ jobs:
     steps:
       - name: Deploy
         run: echo "Deploying..."
+  archive:
+    needs: build
+    uses: actions/upload-artifact@v7
+    with:
+      name: blah
+      path:
+        dist/
+        dist/index.html
+      retention-days: 2
