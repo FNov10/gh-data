@@ -33,10 +33,15 @@ jobs:
         run: echo "Deploying..."
   archive:
     needs: build
-    uses: actions/upload-artifact@v7
-    with:
-      name: blah
-      path:
-        dist/
-        dist/index.html
-      retention-days: 2
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+      - name: Archive artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: blah
+          path:
+            dist/
+            dist/index.html
+          retention-days: 2
