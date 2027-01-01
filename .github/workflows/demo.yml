@@ -42,7 +42,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     env: 
-      SCRIPT-FILE: ${{needs.build.outputs.script-file}}
+      SCRIPT_FILE: ${{needs.build.outputs.script-file}}
     steps:
       - name: Get build artifacts
         uses: actions/download-artifact@v7
