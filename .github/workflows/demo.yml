@@ -18,6 +18,8 @@ jobs:
   build:
     needs: test
     runs-on: ubuntu-latest
+    outputs:
+      script-file: ${{steps.pub.outputs.script-file }}
     steps:
       - name: Get code
         uses: actions/checkout@v3
@@ -25,6 +27,9 @@ jobs:
         run: npm ci
       - name: Build website
         run: npm run build
+      - name: Publish JS filename
+        id: pub
+        run: find dist/assets/*.js -type f -execdir echo 'script-file={} >> $GITHUB_OUTPUT' ';'
       - name: list dir
         run: ls
       - name: Archive artifact
@@ -36,6 +41,8 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    env: 
+      SCRIPT-FILE: ${{needs.build.outputs.script-file}}
     steps:
       - name: Get build artifacts
         uses: actions/download-artifact@v7
@@ -43,5 +50,7 @@ jobs:
           name: dist-files
       - name: Output contents
         run: ls
+      - name: Check Script File Name
+        run: echo $SCRIPT_FILE
       - name: Deploy
         run: echo "Deploying..."
