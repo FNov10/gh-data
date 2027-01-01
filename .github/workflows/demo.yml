@@ -51,7 +51,7 @@ jobs:
       - name: Output contents
         run: ls
       - name: Check needs context
-        run: echo ${{toJson(needs)}}
+        run: echo "${{toJson(needs)}}"
       - name: Check Script File Name
         run: echo $SCRIPT_FILE
       - name: Deploy
