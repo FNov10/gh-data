@@ -30,8 +30,18 @@ jobs:
       - name: Archive artifact
         uses: actions/upload-artifact@v7
         with:
-          name: blah
-          path: |
-            dist/
-            package.json
+          name: dist-files
+          path: dist
           retention-days: 2
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get build artifacts
+        uses: actions/download-artifact@v3
+        with:
+          name: dist-files
+      - name: Output contents
+        run: ls
+      - name: Deploy
+        run: echo "Deploying..."
